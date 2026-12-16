@@ -31,9 +31,10 @@
 #   value is never logged, and the job refuses to run with step debug logging
 #   or runner diagnostic logging enabled, since they could print it.
 #
-# 'secrets: inherit' is required: the workflow uses the NETEYE_APP_ID variable
-#   and NETEYE_APP_PRIVATE_KEY secret of the neteye steward GitHub App, and the
-#   ACTIONS_RUNNER_DEBUG secret, if any, to detect runner diagnostic logging.
+# 'secrets: inherit' is required: the workflow uses the NETEYE_APP_CLIENT_ID
+#   variable and NETEYE_APP_PRIVATE_KEY secret of the neteye steward GitHub App,
+#   and the ACTIONS_RUNNER_DEBUG secret, if any, to detect runner diagnostic
+#   logging.
 
 name: Generate GitHub App token
 
@@ -75,7 +76,7 @@ jobs:
         id: generate-token
         uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
         with:
-          app-id: ${{ vars.NETEYE_APP_ID }}
+          client-id: ${{ vars.NETEYE_APP_CLIENT_ID }}
           private-key: ${{ secrets.NETEYE_APP_PRIVATE_KEY }}
           permission-contents: write
           # The token is used by the next jobs: it is revoked by the revoke-github-app-token workflow.
